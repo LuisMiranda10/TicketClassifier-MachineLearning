@@ -1,0 +1,372 @@
+# Taxonomia de atendimento: codebook (critérios para rotular), baseline de regras e prioridade.
+#
+# - As filas são definidas pela INTENÇÃO do ticket (quem tem a habilidade de resolver), não pelo
+#   produto: o notebook 02 mostrou que clusters se formam por produto e misturam intenções.
+# - Padrões de palavras-chave são expressões regulares casadas contra o texto em minúsculas e
+#   SEM ACENTOS (ex.: "cobranca"). Use \b para limitar início/fim de palavra.
+# - Camadas de palavras-chave: `explicit` (o cliente PEDE algo que define a fila: troca,
+#   devolução, cobrança — vence a descrição do produto/defeito, como manda o desempate do
+#   codebook), `strong` (indica a fila) e `weak` (só reforça).
+# - Mudar a taxonomia = mudar este arquivo (o hash dele vai nos metadados do modelo).
+version: "1.1"
+# v1.1 só esclarece a v1.0 (exemplos e desempates explícitos), sem mudar critério.
+# As regras de prioridade (fim do arquivo) foram ajustadas depois, sem mudar as filas.
+
+# Diretrizes de rotulação (mostradas no início de cada sessão de anotação).
+guidelines:
+  - Rotule pela INTENÇÃO (o que o cliente pede), não pelo produto citado.
+  - Pedido explícito (troca, devolução, cobrança, cotação, consultoria) vence o defeito ou o
+    produto descrito no texto.
+  - fora_escopo só quando o texto NÃO é um pedido de cliente (ex. resposta do suporte, texto
+    vazio). Pedido de ajuda técnica vago vai para a fila técnica mais próxima, com "?".
+  - Na dúvida real, escolha a melhor fila e marque "?" com uma nota curta.
+
+queues:
+  - id: infra_cloud
+    name: Infraestrutura e Cloud
+    description: >-
+      Infraestrutura compartilhada da empresa: servidores, cloud (AWS), banco de dados, rede
+      corporativa e roteadores, implantações e indisponibilidade de serviços.
+    includes:
+      - serviço/servidor/banco de dados fora do ar, lento ou instável
+      - rede corporativa, roteadores, VPN, firewall
+      - implantação, configuração ou arquitetura de servidores e cloud
+      - roteador com falha ou rede da empresa fora (ex. "falha no roteador Cisco") → aqui,
+        não em hardware
+    tie_breaks:
+      - cobrança de serviços de cloud (ex. AWS) → faturamento
+      - consultoria/otimização sem incidente ativo → comercial (ex. "otimização de custos da
+        AWS", "contratar consultoria em TI", "assistência para administrar servidores")
+      - falha de um aplicativo (Zoom, Teams, Outlook) → software_acessos, mesmo com sintoma de
+        conexão; só fica aqui se a rede ou o servidor da empresa estiver fora
+    keywords:
+      strong:
+        - '\baws\b'
+        - '\bservidor'
+        - '\bbanco de dados'
+        - '\b(mysql|postgres\w*|sql|oracle)\b'
+        - '\broteador'
+        - '\bcisco\b'
+        - '\bisr\d+'
+        - '\bnuvem\b'
+        - '\bcloud\b'
+        - '\binfraestrutura'
+        - '\bimplantac'
+        - '\bdeploy'
+        - '\b(vpn|firewall|dns|datacenter|kubernetes|docker)\b'
+        - '\binstancias?\b'
+        - '\breplicac'
+      weak:
+        - '\binterrupc'
+        - '\binatividade'
+        - '\bindisponi'
+        - '\bfora do ar\b'
+        - '\bdowntime'
+        - '\bqueda\b'
+        - '\brede\b'
+        - '\bconectividade'
+        - '\blatencia'
+        - '\bbackup'
+
+  - id: software_acessos
+    name: Software e Acessos
+    description: >-
+      Aplicativos e serviços de software (SaaS, desktop, sistemas operacionais): instalação,
+      erros, travamentos, configuração e acessos (login, senha, permissões, e-mail).
+    includes:
+      - Office 365, Outlook, Excel, Jira, Zoom, Slack, VS Code, IntelliJ, Adobe, antivírus
+      - erro de instalação, atualização ou licença de software
+      - login, senha, permissões, configuração de e-mail
+      - desconexão, áudio ou vídeo falhando dentro de um app (ex. "quedas de áudio no Zoom")
+      - navegador (Chrome, Firefox) travando ou com erro
+    tie_breaks:
+      - cobrança ou renovação da assinatura do software → faturamento
+      - problema físico do aparelho onde o software roda → hardware
+    keywords:
+      strong:
+        - '\bjira\b'
+        - '\boffice\s?365\b'
+        - '\b(outlook|excel|teams|onedrive|sharepoint)\b'
+        - '\b(zoom|slack)\b'
+        - '\b(visual studio|vs ?code|intellij)\b'
+        - '\b(adobe|photoshop)\b'
+        - '\b(norton|antivirus)\b'
+        - '\bsoftware'
+        - '\baplicativo'
+        - '\b(windows|macos)\b'
+        - '\bnavegador'
+        - '\blogin\b'
+        - '\bsenha'
+        - '\bpermiss'
+        - '\bautentica'
+        - '\be-?mails?\b'
+        - '\binstalac'
+        - '\b(plugin|extens(ao|oes))\b'
+      weak:
+        - '\berros?\b'
+        - '\bacesso\b'
+        - '\bconfigurac'
+        - '\batualizac'
+        - '\btrava'
+        - '\bfalha'
+
+  - id: hardware
+    name: Hardware e Dispositivos
+    description: >-
+      Problemas físicos ou de funcionamento de aparelhos: impressoras, notebooks, desktops, TVs,
+      tablets, celulares e periféricos (defeito, configuração, conectividade do próprio aparelho).
+    includes:
+      - impressora não imprime, atola papel ou não conecta ao Wi-Fi
+      - notebook superaquecendo, tela piscando, bateria, teclado
+      - configuração inicial ou firmware de um aparelho (ex. "configuração inicial do Dell XPS")
+      - impressora que não conecta ao Wi-Fi (o problema é do aparelho, não da rede da empresa)
+    tie_breaks:
+      - cliente PEDE troca, devolução ou reembolso do aparelho → pedidos_logistica, mesmo que
+        descreva o defeito
+      - roteador/switch/firewall (rede da empresa) → infra_cloud
+    keywords:
+      # Aparelhos e defeitos físicos são evidência forte; marca/modelo é só fraca (produto é
+      # metadado: "Pedido de troca da Canon PIXMA" é pós-venda, não suporte de hardware).
+      strong:
+        - '\bimpressora'
+        - '\b(laptop|notebook|desktop|macbook|tablet|ipad|iphone|smartphone|celular)\b'
+        - '\b(tv|televis\w*|qled|oled)\b'
+        - '\btela\b'
+        - '\b(teclado|mouse|monitor|bateria|carregador)\b'
+        - '\bfonte de alimentacao'
+        - '\bsuperaquec'
+        - '\bfirmware'
+        - '\batolament|\batolad'
+      weak:
+        - '\b(canon|epson|hp|deskjet|pixma|ecotank|laserjet)\b'
+        - '\b(dell|xps|surface|lenovo|ideapad|lg|samsung)\b'
+        - '\bdispositivo'
+        - '\baparelho'
+        - '\bequipamento'
+        - '\bwi-?fi\b'
+        - '\bdefeito'
+        - '\bpapel\b'
+
+  - id: faturamento
+    name: Faturamento e Pagamentos
+    description: >-
+      Cobranças e pagamentos: valor incorreto ou duplicado, dúvidas sobre fatura, assinatura,
+      renovação, formas de pagamento e reembolso de cobrança.
+    includes:
+      - cobrança indevida, duplicada ou divergente
+      - fatura, nota fiscal, renovação ou alteração de plano/assinatura
+      - estorno ou reembolso de valor cobrado
+      - cobrança ou renovação de assinatura de software (ex. "cobrança na renovação do Adobe")
+        → aqui, não em software_acessos
+    tie_breaks:
+      - reembolso por devolução de produto → pedidos_logistica
+      - compra nova, preço ou compra em quantidade → comercial
+    keywords:
+      explicit:
+        - '\bcobranc'
+        - '\bcobrad[oa]s?\b'
+        - '\bfaturas?\b'
+        - '\bfaturament'
+        - '\bfaturac'
+      strong:
+        - '\bassinatura'
+        - '\bpagamento'
+        - '\breembolso'
+        - '\bestorno'
+        - '\bnota fiscal'
+        - '\brenovac'
+        - '\bcartao de credito'
+      weak:
+        - '\btaxas?\b'
+        - '\bdiscrepanc'
+        - '\bduplicad[oa]'
+        - '\bplanos?\b'
+        - '\bvalor\b'
+
+  - id: pedidos_logistica
+    name: Pedidos, Entregas e Trocas
+    description: >-
+      Pós-venda de produtos comprados: atraso ou problema na entrega, item faltante ou errado,
+      troca, devolução e garantia.
+    includes:
+      - pedido atrasado, não entregue ou entregue incompleto/errado
+      - solicitação de troca, devolução ou garantia de produto comprado, mesmo com defeito
+        descrito (ex. "pedido de troca do MacBook com defeito")
+    tie_breaks:
+      - cliente só quer resolver o defeito (sem pedir troca/devolução) → hardware
+    keywords:
+      explicit:
+        - '\btroca\b'
+        - '\btrocar\b'
+        - '\bdevoluc'
+        - '\bdevolver'
+      strong:
+        - '\bentrega\b'
+        - '\bentregue'
+        - '\brastreament|\brastreio'
+        - '\btransportadora'
+        - '\bfrete\b'
+        - '\bgarantia'
+        - '\bph_order\b'
+        - '\b(meu|seu|do|o) pedido\b'
+      weak:
+        - '\bsubstituic|\bsubstituir'
+        - '\b(faltando|ausente|ausencia)\b'
+        - '\bacessorio'
+        - '\benvio\b'
+        - '\bcompr(ei|ado|ada)\b'
+
+  - id: comercial
+    name: Vendas e Consultoria
+    description: >-
+      Interesse comercial sem incidente ativo: pré-venda, cotação, especificações para compra,
+      propostas, consultoria, otimização ou contratação de novos serviços.
+    includes:
+      - pedido de cotação, orçamento, proposta ou demonstração
+      - especificações de produto antes da compra
+      - consultoria, estratégia ou otimização (de custos, de arquitetura) sem falha em andamento
+        (ex. "otimização de custos da AWS", "serviço de consultoria em TI")
+      - disponibilidade, compra em quantidade, planos para comprar um produto
+    tie_breaks:
+      - existe falha/indisponibilidade em andamento → fila técnica correspondente
+    # Regra: se o texto tem sinal de problema ativo ou impacto alto (priority_rules), esta fila
+    # não vence e a decisão passa para a próxima fila mais pontuada.
+    requires_no_active_problem: true
+    keywords:
+      strong:
+        - '\bconsultoria'
+        - '\bcotac'
+        - '\borcamento'
+        - '\bproposta'
+        - '\bdemonstrac'
+        - '\bespecificac'
+        - '\binteressad'
+        - '\b(adquirir|aquisicao|comprar)\b'
+        - '\botimiz'
+        - '\bestrategi'
+      weak:
+        - '\bsolucoes\b'
+        - '\bmelhoria'
+        - '\bprecos?\b'
+        - '\bservicos de\b'
+        - '\bcustos?\b'
+
+# Rótulo usado só na anotação: não é classe do modelo; vai para triagem humana.
+out_of_scope:
+  id: fora_escopo
+  description: >-
+    O texto NÃO é um pedido de cliente: resposta do próprio suporte, texto sem conteúdo ou
+    assunto alheio ao atendimento. Pedido de ajuda técnica, mesmo vago ("preciso de ajuda com a
+    instalação"), NÃO é fora de escopo: vai para a fila técnica mais próxima, com "?".
+
+rules:
+  # Pontuação de cada fila = Σ peso × (subject_weight se casa no assunto + 1 se casa no corpo).
+  explicit_weight: 4
+  strong_weight: 2
+  weak_weight: 1
+  subject_weight: 2
+  # Abaixo desta pontuação, o baseline se abstém (sem fila).
+  min_score: 2
+  # Empate exato: vence a fila que aparece primeiro (intenções mais específicas antes de produtos).
+  tie_break_order: [faturamento, pedidos_logistica, comercial, infra_cloud, software_acessos, hardware]
+
+# Prioridade por regras transparentes (sem modelo de ML: não há rótulos de prioridade).
+# Proposta inicial que PRECISA DE VALIDAÇÃO DO NEGÓCIO.
+priorities:
+  - id: alta
+    description: >-
+      Impacto alto: serviço indisponível; vários usuários ou clientes afetados; operação/produção
+      parada; segurança ou perda de dados.
+  - id: media
+    description: Problema ativo de alcance restrito (um usuário ou aparelho), cobrança incorreta, troca.
+  - id: baixa
+    description: Sem problema ativo — informação, cotação, dúvida, sugestão, agendamento.
+
+priority_rules:
+  # Qualquer sinal de impacto alto → alta (mesmo que haja sinais de baixa: conservador).
+  high_impact:
+    servico_indisponivel:
+      - '\b(interrupc\w*|inatividade|indisponibilidade|indisponivel|downtime|fora do ar)\b'
+      - '\bqueda (do|da|de|no|na) (servidor|servico|sistema|rede|banco|site|plataforma)'
+    impacto_amplo:
+      - '\btod[oa]s? (os|as|a|o) (usuarios|funcionarios|colaboradores|clientes|equipe|empresa|organizacao)'
+      - '\b(varios|multiplos|diversos) (usuarios|funcionarios|colaboradores|clientes|departamentos)'
+      - '\bclientes afetados'
+    operacao_parada:
+      - '\boperac(ao|oes) (parad|interrompid|comprometid)'
+      - '\bproducao (parad|fora|interrompid)'
+      - '\bambiente de producao'
+      - '\bperda de receita'
+    seguranca_dados:
+      - '\b(violac\w* de (dados|seguranca)|vazamento|perda de dados|ransomware|malware|invasao|phishing)\b'
+      - '\bacesso nao autorizado'
+    # Serviço (não um aparelho) que caiu, parou de responder ou ficou inacessível.
+    servico_sem_resposta:
+      - '\b(servidor\w*|servic[oa]s?|sistemas?|site|banco de dados|plataforma|aplicac(ao|oes)|portal|api|erp)\b[^.\n]{0,60}?\b(caiu|cairam|parou de responder|pararam de responder|nao (esta |estao )?respond\w*|fora de servico|inacessive(l|is))'
+    # Vários sistemas parados ou sem acesso (impacto amplo medido em sistemas, não em pessoas).
+    sistemas_parados:
+      - '\btod[oa]s (os|as) (sistemas|servicos|servidores|aplicac(ao|oes))\b[^.\n]{0,40}?\b(parad\w*|sem acesso|fora do ar|indisponive\w*|inacessive\w*|cairam|afetad\w*)'
+    # Perda de dados com qualificador ("perda severa de dados"), que o padrão acima não alcança.
+    perda_de_dados_grave:
+      - '\bperda (severa|grave|total|significativa|massiva|completa|critica) de dados'
+  # Trechos apagados ANTES de procurar sinais de alta, por grupo nomeado.
+  high_impact_ignore:
+    # Menções preventivas ou negadas ("sem interrupções", "minimizar o tempo de inatividade").
+    mencao_preventiva:
+      - '\bsem (interrupc\w*|inatividade|downtime)'
+      - '\b(minimizar|evitar|prevenir|reduzir)( o tempo de| as| a| o| qualquer| novas| futuras)? (interrupc\w*|inatividade|downtime)'
+      - '\b(interrupc\w*|inatividade|downtime) minim\w*'
+    # Interrupção no trabalho de UMA pessoa ("interrupções no meu fluxo de trabalho"): é problema
+    # ativo de alcance restrito (média), não serviço fora do ar.
+    interrupcao_individual:
+      - '\binterrupc\w*( \w+){0,3} (em|no|na|nos|nas) (meu|minha|meus|minhas) (fluxo|atividades?|trabalho|rotina|produtividade)'
+      - '\binterrupc\w*( \w+){0,4} (meu|minha) (produtividade|fluxo de trabalho|trabalho|rotina)'
+    # "Inatividade" que não é queda: aparelho em repouso ou parada só possível/prevista.
+    inatividade_sem_queda:
+      - '\bperiodos?( \w+){0,3} de inatividade'
+      - '\b(possive(l|is)|potencia(l|is)|eventua(l|is))( tempo de)? inatividade'
+      - '\binatividade (potencial|prevista|planejada|esperada)'
+  # Sem problema ativo → baixa (só se nenhum sinal de problema ativo aparecer), por grupo nomeado.
+  low_no_active_problem:
+    sem_problema_ativo:
+      - '\b(informac(ao|oes)|detalhes) sobre'
+      - '\bgostaria de (saber|entender|obter|conhecer)'
+      - '\bduvidas?\b'
+      - '\b(cotac|orcamento|proposta|demonstrac|especificac|sugest)'
+      - '\b(agendar|agendamento)\b'
+      - '\binteressad'
+    # Pedido de mudança, melhoria, otimização ou consultoria (sem incidente ativo).
+    pedido_de_mudanca:
+      - '\b(otimiz\w*|aconselhamento|planej(ar|amento))\b'
+      - '\bconsultoria (para|sobre)\b'
+      - '\borientac(ao|oes) (sobre|para|detalhada)'
+      - '\b(solicit\w*|pedido|gostaria(mos)? de)( \w+){0,4} (alterac|modificac|mudanc|atualizac|melhori|integrac|migrac)\w*'
+  # Problema ativo (impede a baixa), por grupo nomeado.
+  active_problem:
+    problema_ativo:
+      - '\b(erros?|falhas?|defeito|travando|travament|lentid|danificad|quebrad)'
+      - '\bnao (esta |estao )?(funciona|liga|conecta|imprime|carrega|abre|responde)'
+      - '\bproblemas?\b'
+      - '\b(cobranc\w* (incorret|indevid|duplicad)|discrepanc)'
+      - '\batraso'
+    # Reclamação de cobrança escrita de outro jeito: "cobrança inesperada", "cobrado em duplicidade".
+    cobranca_contestada:
+      - '\bcobranc\w* inesperad'
+      - '\bcobrad[oa]s? (em duplicidade|duas vezes|em dobro|a mais|indevidamente|incorretamente)'
+  # Trechos apagados ANTES de procurar problema ativo, por grupo nomeado.
+  active_problem_ignore:
+    # Problema negado: "sem nenhum problema", "não temos problemas".
+    problema_negado:
+      - '\b(sem|nenhum|nao (ha|houve|temos|tem|existe|existem|tivemos))( nenhum| qualquer)? problemas?\b'
+    # Termo genérico de suporte ("passos de solução de problemas"), não um problema relatado.
+    solucao_de_problemas:
+      - '\b(solucao|resolucao) de problemas\b'
+  # Urgência declarada: NUNCA eleva a prioridade sozinha; só desempata a ordem na fila.
+  declared_urgency:
+    - '\burgen'
+    - '\bcritic[oa]s?\b'
+    - '\bimediat'
+    - '\balta prioridade'
+    - '\bo mais rapido possivel'
+    - '\bemergencia'
+    - '\basap\b'
