@@ -282,26 +282,6 @@ exemplo. Então a questão passa a ser **quais tickets rotular**:
 
 ---
 
-## O que não funcionou e o que ficou de fora
-
-- **Clusterização como classificador:** agrupa por produto, não por time.
-- **Peso extra para o assunto no modelo:** piorou o macro-F1 em 3 a 5 pontos, porque o assunto
-  concentra nomes de produto.
-- **Codebook v1.0 ambíguo:** a lição é escrever os desempates **antes** de rotular em volume.
-- **Rótulo suspeito não corrigido:** só foi achado porque o modelo errou nele; corrigir só esses
-  casos inflaria as métricas.
-- **Active learning na prática:** a segunda etapa de rotulação guiada pelo modelo foi planejada,
-  mas não executada.
-
-## Próximos passos
-
-1. Mais rótulos nas fronteiras em que o modelo erra (alteração em software × comercial; defeito ×
-   troca).
-2. Rotular a prioridade numa amostra para medir as regras.
-3. Implementar o painel em Streamlit e a amostra mensal rotulada.
-
----
-
 ## Estrutura do repositório
 
 ```
