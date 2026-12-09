@@ -1,0 +1,17 @@
+# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Artefatos regeneráveis (`make discover`, `make rules`, `make train`)
+classifier/data/interim/
+classifier/models/*.joblib
+
+# Log local de predições da API (`make api`)
+api/logs/
+
+# Configuração local do editor
+.vscode/

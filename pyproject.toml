@@ -1,0 +1,67 @@
+[project]
+name = "ticket-classifier"
+version = "0.1.0"
+description = "Classificação de tickets de atendimento para roteamento entre times"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "joblib>=1.4",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.6",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.115",
+    "pydantic>=2.8",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+ticket-classifier = "classifier.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "pytest>=8.3",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["classifier", "api"]
+# A wheel leva só o código e as configs (taxonomia, parâmetros, stopwords). Dados, modelo,
+# notebooks, relatórios, testes e o Dockerfile ficam no repositório; o modelo entra na imagem à parte.
+exclude = [
+    "classifier/data",
+    "classifier/models",
+    "classifier/notebooks",
+    "classifier/reports",
+    "classifier/tests",
+    "api/tests",
+    "api/logs",
+    "api/Dockerfile*",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["classifier/tests", "api/tests"]
+# importlib: cada pasta de testes tem o próprio conftest.py sem colisão de nomes.
+addopts = "-q --import-mode=importlib"

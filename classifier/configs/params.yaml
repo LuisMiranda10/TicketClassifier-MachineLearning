@@ -1,0 +1,65 @@
+# Parâmetros do projeto. Seeds fixos: `make train` e `make evaluate` dão sempre o mesmo resultado.
+random_state: 42
+
+split:
+  # Fração do dataset reservada como teste isolado (rotulado só no fim e avaliado uma única vez).
+  test_size: 0.25
+  # Similaridade de cosseno (TF-IDF de palavras 1-2) a partir da qual dois tickets são
+  # quase-duplicatas: ficam sempre do mesmo lado da divisão e da validação cruzada.
+  # A distribuição tem um vão claro: nenhum par entre 0,45 e 0,6; acima disso são paráfrases
+  # do mesmo ticket (ex.: "Piscar da Tela no Dell XPS" × "Flickering na Tela do Dell XPS").
+  near_duplicate_threshold: 0.5
+
+discovery:
+  # TF-IDF de palavras 1-2 só no dev; termos em menos de 2 tickets ou em mais de 50% são ignorados.
+  tfidf_min_df: 2
+  tfidf_max_df: 0.5
+  # LSA: reduz o TF-IDF esparso a um espaço denso onde o KMeans funciona melhor.
+  svd_components: 100
+  k_values: [4, 5, 6, 7, 8, 9, 10, 11, 12]
+  n_top_terms: 10
+  # Escolhido após a varredura (notebook 02): maior estabilidade entre seeds (ARI 0,71),
+  # silhouette já no platô e clusters mais interpretáveis que k=6 (separa cobrança e consultoria).
+  chosen_k: 9
+  stability_seeds: [0, 1, 2, 3, 4]
+
+annotation:
+  # Etapa A: amostra do dev estratificada pelos clusters da descoberta (proporcional e aleatória
+  # dentro de cada cluster), com no máximo um ticket por grupo de quase-duplicatas.
+  stage_a_size: 100
+  # Regra de fusão: fila com menos exemplos rotulados no dev é fundida ou vai para triagem.
+  min_examples_per_queue: 12
+
+model:
+  # Validação cruzada no dev: StratifiedGroupKFold (grupos = quase-duplicatas), repetida com
+  # seeds diferentes para reduzir a variância com poucos exemplos. Métrica principal: macro-F1.
+  cv_folds: 5
+  cv_repeats: 3
+  # TF-IDF de palavras 1-2 (sempre) e de caracteres 3-5 dentro de palavras (opção do grid);
+  # n-gramas de caracteres substituem stemming e toleram variações de escrita.
+  word_min_df: 2
+  word_max_df: 0.9
+  char_ngram_range: [3, 5]
+  # Grid pequeno de propósito: poucos exemplos não sustentam uma busca grande.
+  grid:
+    C: [0.1, 1, 10]
+    char_ngrams: [false, true]
+  # Limiar τ: menor probabilidade máxima que ainda roteia automaticamente, escolhido nas previsões
+  # out-of-fold para que os tickets roteados tenham pelo menos esta acurácia. Abaixo de τ → triagem.
+  target_accuracy: 0.90
+
+evaluation:
+  # Avaliação única no teste: intervalos de confiança por bootstrap pareado (mesmas reamostragens
+  # para todos os modelos), reamostrando grupos de quase-duplicatas.
+  bootstrap_samples: 2000
+  confidence: 0.95
+
+inference:
+  # Corpo com menos palavras que isto não dá base para decidir a fila → triagem.
+  min_body_words: 5
+  # Termos que mais pesaram na decisão, devolvidos para auditoria.
+  n_relevant_terms: 5
+  # Limites da API (proteção contra entradas abusivas).
+  max_body_chars: 20000
+  max_subject_chars: 500
+  max_batch_size: 100
