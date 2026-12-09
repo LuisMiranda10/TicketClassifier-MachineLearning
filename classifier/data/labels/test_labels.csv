@@ -1,0 +1,120 @@
+ticket_id,label,doubt,note,batch,taxonomy_version
+2,software_acessos,False,,T,1.1
+71,software_acessos,False,,T,1.1
+117,infra_cloud,False,,T,1.1
+185,infra_cloud,False,,T,1.1
+207,hardware,False,,T,1.1
+208,faturamento,False,,T,1.1
+223,hardware,False,,T,1.1
+234,hardware,False,,T,1.1
+255,software_acessos,True,mudança de fluxo no Jira sem falha: configuração (software) × melhoria (comercial),T,1.1
+257,software_acessos,False,,T,1.1
+273,hardware,False,,T,1.1
+287,pedidos_logistica,False,,T,1.1
+301,infra_cloud,False,,T,1.1
+342,infra_cloud,False,,T,1.1
+397,hardware,False,,T,1.1
+414,software_acessos,False,,T,1.1
+421,software_acessos,False,,T,1.1
+510,hardware,False,,T,1.1
+515,faturamento,False,,T,1.1
+518,infra_cloud,True,otimização de custos com instabilidade em andamento (como 2452 no dev),T,1.1
+561,software_acessos,False,,T,1.1
+610,infra_cloud,False,,T,1.1
+629,hardware,False,,T,1.1
+646,pedidos_logistica,True,pede para processar a garantia; o defeito é de hardware,T,1.1
+652,software_acessos,False,,T,1.1
+665,hardware,False,,T,1.1
+690,faturamento,False,,T,1.1
+706,comercial,False,,T,1.1
+722,pedidos_logistica,False,,T,1.1
+737,infra_cloud,False,,T,1.1
+744,software_acessos,False,,T,1.1
+786,comercial,False,,T,1.1
+800,comercial,False,,T,1.1
+838,software_acessos,False,,T,1.1
+851,pedidos_logistica,False,,T,1.1
+883,infra_cloud,False,,T,1.1
+896,hardware,True,pede para resolver ou substituir (como 3051 no dev),T,1.1
+969,software_acessos,False,,T,1.1
+980,hardware,False,,T,1.1
+999,hardware,True,pede solução e pergunta sobre substituição em garantia (como 544 no dev),T,1.1
+1052,fora_escopo,False,,T,1.1
+1065,infra_cloud,False,,T,1.1
+1122,infra_cloud,False,,T,1.1
+1125,hardware,False,,T,1.1
+1154,software_acessos,False,,T,1.1
+1282,hardware,False,,T,1.1
+1319,faturamento,False,,T,1.1
+1343,infra_cloud,False,,T,1.1
+1345,faturamento,True,cobrança inconsistente + pedido de otimização de custos,T,1.1
+1348,comercial,False,,T,1.1
+1363,infra_cloud,True,interrupções frequentes + pedido de administração/proposta,T,1.1
+1475,hardware,False,,T,1.1
+1510,comercial,True,upgrade de RAM: pré-venda (comercial) × aparelho (hardware),T,1.1
+1551,software_acessos,False,,T,1.1
+1610,pedidos_logistica,False,,T,1.1
+1620,hardware,False,,T,1.1
+1656,faturamento,True,cobrança inconsistente + pedido de otimização de custos,T,1.1
+1658,software_acessos,False,,T,1.1
+1753,infra_cloud,False,,T,1.1
+1761,hardware,False,,T,1.1
+1844,software_acessos,False,,T,1.1
+1855,pedidos_logistica,False,,T,1.1
+1986,infra_cloud,False,,T,1.1
+2008,pedidos_logistica,False,,T,1.1
+2050,faturamento,False,,T,1.1
+2069,hardware,False,,T,1.1
+2153,infra_cloud,False,,T,1.1
+2173,hardware,False,,T,1.1
+2226,infra_cloud,True,roteador: pede verificar ou substituir,T,1.1
+2403,infra_cloud,False,,T,1.1
+2480,faturamento,False,,T,1.1
+2496,software_acessos,True,tela azul após atualização do Windows no notebook,T,1.1
+2587,faturamento,False,,T,1.1
+2624,hardware,False,,T,1.1
+2648,hardware,False,,T,1.1
+2685,software_acessos,False,,T,1.1
+2702,hardware,True,pede solução e pergunta se deve devolver para troca ou reparo,T,1.1
+2713,infra_cloud,True,falha no sistema de tickets gerenciado (como 317 e 1925 no dev),T,1.1
+2718,infra_cloud,False,,T,1.1
+2741,infra_cloud,False,,T,1.1
+2772,comercial,False,,T,1.1
+2809,faturamento,False,,T,1.1
+2898,faturamento,False,,T,1.1
+2899,software_acessos,False,,T,1.1
+2905,software_acessos,False,,T,1.1
+2908,comercial,True,texto mínimo: melhoria sem falha,T,1.1
+3122,infra_cloud,False,,T,1.1
+3148,comercial,True,implementação na AWS sem falha: consultoria (comercial) × infra,T,1.1
+3189,software_acessos,False,,T,1.1
+3211,infra_cloud,False,,T,1.1
+3232,software_acessos,False,,T,1.1
+3419,faturamento,False,,T,1.1
+3442,hardware,False,,T,1.1
+3446,hardware,False,,T,1.1
+3531,infra_cloud,False,,T,1.1
+3534,comercial,False,,T,1.1
+3536,software_acessos,True,lentidão do Jira para vários usuários; pode ser servidor,T,1.1
+3554,infra_cloud,False,,T,1.1
+3577,comercial,False,,T,1.1
+3579,comercial,True,upgrade de RAM: pré-venda (comercial) × aparelho (hardware),T,1.1
+3588,software_acessos,False,,T,1.1
+3618,software_acessos,False,,T,1.1
+3675,software_acessos,False,,T,1.1
+3676,hardware,False,,T,1.1
+3681,hardware,True,pede substituição ou reparo (como 1800 e 3051 no dev),T,1.1
+3691,software_acessos,False,,T,1.1
+3752,hardware,False,,T,1.1
+3756,infra_cloud,False,,T,1.1
+3763,software_acessos,False,,T,1.1
+3849,software_acessos,True,texto mínimo,T,1.1
+3864,faturamento,False,,T,1.1
+3897,pedidos_logistica,False,,T,1.1
+3902,infra_cloud,True,texto mínimo,T,1.1
+3910,pedidos_logistica,False,,T,1.1
+3933,comercial,False,,T,1.1
+3942,comercial,False,,T,1.1
+3963,faturamento,False,,T,1.1
+3969,hardware,False,,T,1.1
+3994,hardware,False,,T,1.1
