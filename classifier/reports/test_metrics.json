@@ -1,0 +1,380 @@
+{
+  "modelo_oficial": "Regressão Logística",
+  "modelo_id": "0c623ade25d7",
+  "rotulos_id": "7e80cf90c57b",
+  "taxonomia": {
+    "versao": "1.1",
+    "hash": "04a61fa1de3f"
+  },
+  "teste": {
+    "tickets_com_fila": 118,
+    "fora_escopo": 1,
+    "por_fila": {
+      "software_acessos": 28,
+      "hardware": 28,
+      "infra_cloud": 26,
+      "faturamento": 14,
+      "comercial": 13,
+      "pedidos_logistica": 9
+    },
+    "rotulos_em_duvida": 20
+  },
+  "bootstrap": {
+    "amostras": 2000,
+    "confianca": 0.95,
+    "unidade": "grupo de quase-duplicatas",
+    "grupos": 109
+  },
+  "comparacao": [
+    {
+      "modelo": "Classe majoritária",
+      "f1_macro": 0.0602,
+      "f1_macro_inf": 0.0429,
+      "f1_macro_sup": 0.0768,
+      "acuracia": 0.2203,
+      "acuracia_inf": 0.1475,
+      "acuracia_sup": 0.2991,
+      "kappa": 0.0,
+      "kappa_inf": 0.0,
+      "kappa_sup": 0.0,
+      "dif_f1_macro": -0.809,
+      "dif_f1_macro_inf": -0.8731,
+      "dif_f1_macro_sup": -0.7336
+    },
+    {
+      "modelo": "Regras (palavras-chave)",
+      "f1_macro": 0.8692,
+      "f1_macro_inf": 0.7927,
+      "f1_macro_sup": 0.9327,
+      "acuracia": 0.8814,
+      "acuracia_inf": 0.8158,
+      "acuracia_sup": 0.937,
+      "kappa": 0.8528,
+      "kappa_inf": 0.7729,
+      "kappa_sup": 0.92,
+      "dif_f1_macro": null,
+      "dif_f1_macro_inf": null,
+      "dif_f1_macro_sup": null
+    },
+    {
+      "modelo": "Regressão Logística",
+      "f1_macro": 0.8426,
+      "f1_macro_inf": 0.7513,
+      "f1_macro_sup": 0.9127,
+      "acuracia": 0.8559,
+      "acuracia_inf": 0.7833,
+      "acuracia_sup": 0.9231,
+      "kappa": 0.822,
+      "kappa_inf": 0.7297,
+      "kappa_sup": 0.9034,
+      "dif_f1_macro": -0.0266,
+      "dif_f1_macro_inf": -0.1243,
+      "dif_f1_macro_sup": 0.0677
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "f1_macro": 0.8174,
+      "f1_macro_inf": 0.7167,
+      "f1_macro_sup": 0.8937,
+      "acuracia": 0.839,
+      "acuracia_inf": 0.7632,
+      "acuracia_sup": 0.9076,
+      "kappa": 0.7998,
+      "kappa_inf": 0.7056,
+      "kappa_sup": 0.8846,
+      "dif_f1_macro": -0.0518,
+      "dif_f1_macro_inf": -0.1627,
+      "dif_f1_macro_sup": 0.0499
+    }
+  ],
+  "referencia_da_diferenca": "Regras (palavras-chave)",
+  "por_fila": {
+    "comercial": {
+      "precisao": 0.6875,
+      "recall": 0.8462,
+      "f1": 0.7586,
+      "f1_inf": 0.5263,
+      "f1_sup": 0.9412,
+      "suporte": 13
+    },
+    "faturamento": {
+      "precisao": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "f1_inf": 0.8,
+      "f1_sup": 1.0,
+      "suporte": 14
+    },
+    "hardware": {
+      "precisao": 0.7742,
+      "recall": 0.8571,
+      "f1": 0.8136,
+      "f1_inf": 0.6755,
+      "f1_sup": 0.9177,
+      "suporte": 28
+    },
+    "infra_cloud": {
+      "precisao": 0.9259,
+      "recall": 0.9615,
+      "f1": 0.9434,
+      "f1_inf": 0.8648,
+      "f1_sup": 1.0,
+      "suporte": 26
+    },
+    "pedidos_logistica": {
+      "precisao": 0.7,
+      "recall": 0.7778,
+      "f1": 0.7368,
+      "f1_inf": 0.4,
+      "f1_sup": 0.9333,
+      "suporte": 9
+    },
+    "software_acessos": {
+      "precisao": 1.0,
+      "recall": 0.7857,
+      "f1": 0.88,
+      "f1_inf": 0.7499,
+      "f1_sup": 0.9744,
+      "suporte": 28
+    },
+    "macro": {
+      "precisao": 0.8479,
+      "recall": 0.8476,
+      "f1": 0.8426,
+      "f1_inf": 0.7513,
+      "f1_sup": 0.9127,
+      "suporte": 118
+    }
+  },
+  "roteamento": {
+    "tickets": 118,
+    "roteados": 81,
+    "cobertura": 0.6864,
+    "acuracia_roteados": 0.963,
+    "acuracia_sugestao_na_triagem": 0.6216,
+    "motivos_triagem": {
+      "baixa_confianca": 37
+    },
+    "fora_escopo": [
+      {
+        "ticket_id": 1052,
+        "rota": "triagem",
+        "motivos_triagem": [
+          "resposta_do_suporte",
+          "baixa_confianca"
+        ]
+      }
+    ],
+    "esperado_no_dev": {
+      "acuracia_alvo": 0.9,
+      "tau": 0.329,
+      "cobertura": 0.61,
+      "acuracia": 0.9016,
+      "roteados": 61
+    }
+  },
+  "curva_no_tau": {
+    "tau": 0.329,
+    "cobertura": 0.6864,
+    "acuracia": 0.963,
+    "roteados": 81
+  },
+  "sem_rotulos_em_duvida": {
+    "Classe majoritária": {
+      "f1_macro": 0.0588,
+      "acuracia": 0.2143,
+      "kappa": 0.0
+    },
+    "Regras (palavras-chave)": {
+      "f1_macro": 0.9202,
+      "acuracia": 0.9286,
+      "kappa": 0.9109
+    },
+    "Regressão Logística": {
+      "f1_macro": 0.8801,
+      "acuracia": 0.8878,
+      "kappa": 0.8617
+    },
+    "LinearSVC calibrado": {
+      "f1_macro": 0.8429,
+      "acuracia": 0.8571,
+      "kappa": 0.8228
+    }
+  },
+  "dev": {
+    "cv_f1_macro": 0.8034,
+    "oof_f1_macro": 0.8039
+  },
+  "erros": [
+    {
+      "ticket_id": 3579,
+      "rotulo": "comercial",
+      "rotulo_em_duvida": true,
+      "previsto": "hardware",
+      "confianca": 0.3485,
+      "rota": "fila",
+      "regras": "hardware",
+      "assunto": "Consulta sobre Upgrade do Dell XPS 13 9310"
+    },
+    {
+      "ticket_id": 2496,
+      "rotulo": "software_acessos",
+      "rotulo_em_duvida": true,
+      "previsto": "hardware",
+      "confianca": 0.3484,
+      "rota": "fila",
+      "regras": "software_acessos",
+      "assunto": "Solicitação de Suporte Urgente: Problema com Dell XPS 13 9310"
+    },
+    {
+      "ticket_id": 1510,
+      "rotulo": "comercial",
+      "rotulo_em_duvida": true,
+      "previsto": "hardware",
+      "confianca": 0.3457,
+      "rota": "fila",
+      "regras": "hardware",
+      "assunto": "Consulta sobre o Upgrade do Dell XPS 13 9310"
+    },
+    {
+      "ticket_id": 629,
+      "rotulo": "hardware",
+      "rotulo_em_duvida": false,
+      "previsto": "pedidos_logistica",
+      "confianca": 0.322,
+      "rota": "triagem",
+      "regras": "hardware",
+      "assunto": ""
+    },
+    {
+      "ticket_id": 1282,
+      "rotulo": "hardware",
+      "rotulo_em_duvida": false,
+      "previsto": "infra_cloud",
+      "confianca": 0.3167,
+      "rota": "triagem",
+      "regras": "hardware",
+      "assunto": "Assistência Necessária para Problema de Conectividade WiFi"
+    },
+    {
+      "ticket_id": 518,
+      "rotulo": "infra_cloud",
+      "rotulo_em_duvida": true,
+      "previsto": "comercial",
+      "confianca": 0.3068,
+      "rota": "triagem",
+      "regras": "infra_cloud",
+      "assunto": "Solicitação de Otimização de Recursos e Estabilidade da Nuvem AWS"
+    },
+    {
+      "ticket_id": 1345,
+      "rotulo": "faturamento",
+      "rotulo_em_duvida": true,
+      "previsto": "comercial",
+      "confianca": 0.2716,
+      "rota": "triagem",
+      "regras": "faturamento",
+      "assunto": "Problema de Faturamento Inconsistente com o AWS Management"
+    },
+    {
+      "ticket_id": 646,
+      "rotulo": "pedidos_logistica",
+      "rotulo_em_duvida": true,
+      "previsto": "hardware",
+      "confianca": 0.2659,
+      "rota": "triagem",
+      "regras": "pedidos_logistica",
+      "assunto": "Solicitação de Serviço de Garantia"
+    },
+    {
+      "ticket_id": 1844,
+      "rotulo": "software_acessos",
+      "rotulo_em_duvida": false,
+      "previsto": "comercial",
+      "confianca": 0.2606,
+      "rota": "triagem",
+      "regras": "software_acessos",
+      "assunto": "Solicitação de Mudança de Permissões de Acesso"
+    },
+    {
+      "ticket_id": 2905,
+      "rotulo": "software_acessos",
+      "rotulo_em_duvida": false,
+      "previsto": "comercial",
+      "confianca": 0.2545,
+      "rota": "triagem",
+      "regras": "software_acessos",
+      "assunto": "Solicitação de Atualizações de Configuração de Email"
+    },
+    {
+      "ticket_id": 2480,
+      "rotulo": "faturamento",
+      "rotulo_em_duvida": false,
+      "previsto": "hardware",
+      "confianca": 0.2519,
+      "rota": "triagem",
+      "regras": "faturamento",
+      "assunto": "Assistência com Erro de Faturamento"
+    },
+    {
+      "ticket_id": 838,
+      "rotulo": "software_acessos",
+      "rotulo_em_duvida": false,
+      "previsto": "comercial",
+      "confianca": 0.248,
+      "rota": "triagem",
+      "regras": "software_acessos",
+      "assunto": "Solicitação de Alteração de Permissões de Acesso"
+    },
+    {
+      "ticket_id": 1620,
+      "rotulo": "hardware",
+      "rotulo_em_duvida": false,
+      "previsto": "pedidos_logistica",
+      "confianca": 0.2474,
+      "rota": "triagem",
+      "regras": "hardware",
+      "assunto": ""
+    },
+    {
+      "ticket_id": 414,
+      "rotulo": "software_acessos",
+      "rotulo_em_duvida": false,
+      "previsto": "hardware",
+      "confianca": 0.2355,
+      "rota": "triagem",
+      "regras": "software_acessos",
+      "assunto": "Solicitação de Recurso de Bug Adicional no VSCode"
+    },
+    {
+      "ticket_id": 3969,
+      "rotulo": "hardware",
+      "rotulo_em_duvida": false,
+      "previsto": "pedidos_logistica",
+      "confianca": 0.2319,
+      "rota": "triagem",
+      "regras": "hardware",
+      "assunto": "Urgente: Problema de desligamento inesperado com MacBook Air M1"
+    },
+    {
+      "ticket_id": 3897,
+      "rotulo": "pedidos_logistica",
+      "rotulo_em_duvida": false,
+      "previsto": "infra_cloud",
+      "confianca": 0.2097,
+      "rota": "triagem",
+      "regras": "pedidos_logistica",
+      "assunto": "Urgente: Atraso na Entrega"
+    },
+    {
+      "ticket_id": 257,
+      "rotulo": "software_acessos",
+      "rotulo_em_duvida": false,
+      "previsto": "hardware",
+      "confianca": 0.2081,
+      "rota": "triagem",
+      "regras": "software_acessos",
+      "assunto": "Cliente Precisa de Modo Escuro e Extensões para Configuração do VS Code"
+    }
+  ]
+}

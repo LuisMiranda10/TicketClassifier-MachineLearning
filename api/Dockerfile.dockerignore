@@ -1,0 +1,16 @@
+# Contexto do build de api/Dockerfile (o Docker lê <Dockerfile>.dockerignore ao lado dele).
+# Só entram: pyproject.toml, uv.lock, README.md, o código de classifier/ e api/, as configs e os
+# insumos do treino (CSV, divisão dev/teste e rótulos do dev). O modelo é treinado no build; o
+# modelo local, notebooks, relatórios, rótulos do teste e testes ficam de fora.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!classifier/*.py
+!classifier/configs/
+!classifier/data/raw/classificacao_atendimento.csv
+!classifier/data/splits.csv
+!classifier/data/labels/dev_labels.csv
+!api/*.py
+**/__pycache__
+**/*.pyc

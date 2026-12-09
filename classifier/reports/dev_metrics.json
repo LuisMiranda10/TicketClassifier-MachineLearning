@@ -1,0 +1,422 @@
+{
+  "modelo": "Regressão Logística",
+  "tipo": "logreg",
+  "hiperparametros": {
+    "C": 1.0,
+    "char_ngrams": true
+  },
+  "cv": {
+    "dobras": 5,
+    "repeticoes": 3,
+    "f1_macro_media": 0.8034,
+    "f1_macro_desvio": 0.1074
+  },
+  "comparacao": [
+    {
+      "modelo": "Classe majoritária",
+      "tipo": "dummy",
+      "f1_macro_media": 0.077,
+      "f1_macro_desvio": 0.0015
+    },
+    {
+      "modelo": "Regras (palavras-chave)",
+      "tipo": "regras",
+      "f1_macro_media": 0.8292,
+      "f1_macro_desvio": 0.0647
+    },
+    {
+      "modelo": "Regressão Logística",
+      "tipo": "logreg",
+      "hiperparametros": {
+        "C": 1.0,
+        "char_ngrams": true
+      },
+      "f1_macro_media": 0.8034,
+      "f1_macro_desvio": 0.1074
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "tipo": "svc",
+      "hiperparametros": {
+        "C": 0.1,
+        "char_ngrams": true
+      },
+      "f1_macro_media": 0.8024,
+      "f1_macro_desvio": 0.0983
+    }
+  ],
+  "out_of_fold": {
+    "f1_macro": 0.8039,
+    "acuracia": 0.8,
+    "por_fila": {
+      "comercial": {
+        "precisao": 0.8,
+        "recall": 0.9231,
+        "f1": 0.8571,
+        "suporte": 13
+      },
+      "faturamento": {
+        "precisao": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "suporte": 10
+      },
+      "hardware": {
+        "precisao": 0.7222,
+        "recall": 0.7222,
+        "f1": 0.7222,
+        "suporte": 18
+      },
+      "infra_cloud": {
+        "precisao": 0.8621,
+        "recall": 0.8333,
+        "f1": 0.8475,
+        "suporte": 30
+      },
+      "pedidos_logistica": {
+        "precisao": 0.6667,
+        "recall": 0.8,
+        "f1": 0.7273,
+        "suporte": 10
+      },
+      "software_acessos": {
+        "precisao": 0.7647,
+        "recall": 0.6842,
+        "f1": 0.7222,
+        "suporte": 19
+      },
+      "macro": {
+        "precisao": 0.8026,
+        "recall": 0.8105,
+        "f1": 0.8039,
+        "suporte": 100
+      }
+    },
+    "erros": [
+      {
+        "ticket_id": 788,
+        "rotulo": "software_acessos",
+        "previsto": "comercial",
+        "confianca": 0.38,
+        "assunto": "Consulta sobre Integrações Adicionais"
+      },
+      {
+        "ticket_id": 1690,
+        "rotulo": "software_acessos",
+        "previsto": "infra_cloud",
+        "confianca": 0.358,
+        "assunto": "Alta Prioridade: Falha no Serviço do Zoom"
+      },
+      {
+        "ticket_id": 2170,
+        "rotulo": "pedidos_logistica",
+        "previsto": "hardware",
+        "confianca": 0.356,
+        "assunto": ""
+      },
+      {
+        "ticket_id": 2784,
+        "rotulo": "comercial",
+        "previsto": "software_acessos",
+        "confianca": 0.34,
+        "assunto": ""
+      },
+      {
+        "ticket_id": 1099,
+        "rotulo": "infra_cloud",
+        "previsto": "software_acessos",
+        "confianca": 0.336,
+        "assunto": "Urgente: Erro Grave no Sistema de Tickets"
+      },
+      {
+        "ticket_id": 3051,
+        "rotulo": "hardware",
+        "previsto": "pedidos_logistica",
+        "confianca": 0.329,
+        "assunto": ""
+      },
+      {
+        "ticket_id": 1800,
+        "rotulo": "hardware",
+        "previsto": "pedidos_logistica",
+        "confianca": 0.328,
+        "assunto": ""
+      },
+      {
+        "ticket_id": 3393,
+        "rotulo": "software_acessos",
+        "previsto": "infra_cloud",
+        "confianca": 0.321,
+        "assunto": "Problemas com Atribuições Scrum do Jira"
+      },
+      {
+        "ticket_id": 2452,
+        "rotulo": "infra_cloud",
+        "previsto": "comercial",
+        "confianca": 0.32,
+        "assunto": "Falhas de Implantação e Solicitação de Otimização de Custos"
+      },
+      {
+        "ticket_id": 1716,
+        "rotulo": "infra_cloud",
+        "previsto": "hardware",
+        "confianca": 0.284,
+        "assunto": "Problema de Conectividade da Canon PIXMA MG3620"
+      },
+      {
+        "ticket_id": 526,
+        "rotulo": "pedidos_logistica",
+        "previsto": "hardware",
+        "confianca": 0.284,
+        "assunto": "Solicitação para Iniciar Devolução da Impressora Epson EcoTank ET-4760"
+      },
+      {
+        "ticket_id": 3144,
+        "rotulo": "software_acessos",
+        "previsto": "hardware",
+        "confianca": 0.268,
+        "assunto": "Problema de Instalação Reportado"
+      },
+      {
+        "ticket_id": 1865,
+        "rotulo": "hardware",
+        "previsto": "pedidos_logistica",
+        "confianca": 0.266,
+        "assunto": "Problema na Impressora Epson"
+      },
+      {
+        "ticket_id": 2416,
+        "rotulo": "infra_cloud",
+        "previsto": "software_acessos",
+        "confianca": 0.259,
+        "assunto": ""
+      },
+      {
+        "ticket_id": 3589,
+        "rotulo": "infra_cloud",
+        "previsto": "software_acessos",
+        "confianca": 0.259,
+        "assunto": "Assistência com Configuração do AWS EC2"
+      },
+      {
+        "ticket_id": 3481,
+        "rotulo": "hardware",
+        "previsto": "pedidos_logistica",
+        "confianca": 0.258,
+        "assunto": "Dificuldade com a impressora Canon PIXMA MG3620 adquirida na loja online"
+      },
+      {
+        "ticket_id": 28,
+        "rotulo": "hardware",
+        "previsto": "infra_cloud",
+        "confianca": 0.25,
+        "assunto": "Problemas intermitentes de exibição após atualização de firmware"
+      },
+      {
+        "ticket_id": 2503,
+        "rotulo": "faturamento",
+        "previsto": "comercial",
+        "confianca": 0.249,
+        "assunto": "Solicitação de Upgrade para Office 365 Business"
+      },
+      {
+        "ticket_id": 2649,
+        "rotulo": "software_acessos",
+        "previsto": "hardware",
+        "confianca": 0.237,
+        "assunto": "Urgente: Necessário solucionar falhas do Google Chrome 102.0"
+      },
+      {
+        "ticket_id": 528,
+        "rotulo": "software_acessos",
+        "previsto": "infra_cloud",
+        "confianca": 0.219,
+        "assunto": "Problema com erro de assinatura"
+      }
+    ]
+  },
+  "limiar": {
+    "acuracia_alvo": 0.9,
+    "tau": 0.329,
+    "cobertura": 0.61,
+    "acuracia": 0.9016,
+    "roteados": 61
+  },
+  "treino": {
+    "tickets": 100,
+    "por_fila": {
+      "infra_cloud": 30,
+      "software_acessos": 19,
+      "hardware": 18,
+      "comercial": 13,
+      "pedidos_logistica": 10,
+      "faturamento": 10
+    },
+    "lotes": "todos"
+  },
+  "taxonomia": {
+    "versao": "1.1",
+    "hash": "04a61fa1de3f"
+  },
+  "sklearn": "1.9.1",
+  "grid": [
+    {
+      "modelo": "Regressão Logística",
+      "C": 1.0,
+      "char_ngrams": true,
+      "f1_macro_media": 0.8034,
+      "f1_macro_desvio": 0.1074
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "C": 0.1,
+      "char_ngrams": true,
+      "f1_macro_media": 0.8024,
+      "f1_macro_desvio": 0.0983
+    },
+    {
+      "modelo": "Regressão Logística",
+      "C": 0.1,
+      "char_ngrams": true,
+      "f1_macro_media": 0.7998,
+      "f1_macro_desvio": 0.0777
+    },
+    {
+      "modelo": "Regressão Logística",
+      "C": 10.0,
+      "char_ngrams": true,
+      "f1_macro_media": 0.7996,
+      "f1_macro_desvio": 0.1078
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "C": 10.0,
+      "char_ngrams": true,
+      "f1_macro_media": 0.7948,
+      "f1_macro_desvio": 0.1083
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "C": 1.0,
+      "char_ngrams": true,
+      "f1_macro_media": 0.7925,
+      "f1_macro_desvio": 0.1056
+    },
+    {
+      "modelo": "Regressão Logística",
+      "C": 10.0,
+      "char_ngrams": false,
+      "f1_macro_media": 0.7771,
+      "f1_macro_desvio": 0.1246
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "C": 0.1,
+      "char_ngrams": false,
+      "f1_macro_media": 0.7719,
+      "f1_macro_desvio": 0.1036
+    },
+    {
+      "modelo": "Regressão Logística",
+      "C": 1.0,
+      "char_ngrams": false,
+      "f1_macro_media": 0.7688,
+      "f1_macro_desvio": 0.113
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "C": 10.0,
+      "char_ngrams": false,
+      "f1_macro_media": 0.758,
+      "f1_macro_desvio": 0.1135
+    },
+    {
+      "modelo": "LinearSVC calibrado",
+      "C": 1.0,
+      "char_ngrams": false,
+      "f1_macro_media": 0.7551,
+      "f1_macro_desvio": 0.1077
+    },
+    {
+      "modelo": "Regressão Logística",
+      "C": 0.1,
+      "char_ngrams": false,
+      "f1_macro_media": 0.7465,
+      "f1_macro_desvio": 0.1054
+    }
+  ],
+  "termos_por_fila": {
+    "comercial": [
+      "objetivos",
+      "ti",
+      "infraestrutura ti",
+      "melhorar",
+      "empresa",
+      "infraestrutura",
+      "alcancar",
+      "dentro",
+      "quaisquer",
+      "aprimorar"
+    ],
+    "faturamento": [
+      "cobranca",
+      "cobrancas",
+      "assinatura",
+      "informacoes",
+      "faturamento",
+      "discrepancia",
+      "discrepancia cobranca",
+      "problema cobranca",
+      "recentes",
+      "conta"
+    ],
+    "hardware": [
+      "pro",
+      "surface",
+      "surface pro",
+      "microsoft surface",
+      "fio",
+      "dispositivo",
+      "dell",
+      "13",
+      "dell xps",
+      "xps"
+    ],
+    "infra_cloud": [
+      "roteador",
+      "imediata",
+      "interrupcoes",
+      "fica",
+      "interrupcao",
+      "roteador cisco",
+      "cisco",
+      "operacoes",
+      "cisco isr4331",
+      "isr4331"
+    ],
+    "pedidos_logistica": [
+      "troca",
+      "devolucao",
+      "unidade",
+      "impressora",
+      "pedido",
+      "devido problemas",
+      "processo troca",
+      "sob numero",
+      "numero",
+      "comprei"
+    ],
+    "software_acessos": [
+      "excel",
+      "zoom",
+      "instalacao",
+      "versao",
+      "office",
+      "365",
+      "office 365",
+      "11",
+      "problema",
+      "scrum"
+    ]
+  }
+}

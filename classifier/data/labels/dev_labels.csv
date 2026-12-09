@@ -1,0 +1,101 @@
+ticket_id,label,doubt,note,batch,taxonomy_version
+2470,faturamento,False,revisão v1.1: cobrança na renovação da assinatura do Adobe,A,1.1
+1824,comercial,False,revisão v1.1: compra em grande quantidade (pré-venda),A,1.1
+3144,software_acessos,False,revisão v1.1: era fora_escopo: instalação do Norton é pedido técnico,A,1.1
+788,software_acessos,False,,A,1.1
+732,infra_cloud,False,,A,1.1
+876,software_acessos,False,revisão v1.1: era fora_escopo: áudio no Zoom é pedido técnico,A,1.1
+1822,software_acessos,False,,A,1.1
+1800,hardware,False,,A,1.1
+2949,pedidos_logistica,False,,A,1.1
+2074,infra_cloud,False,,A,1.1
+1447,infra_cloud,False,,A,1.1
+3228,comercial,False,,A,1.1
+3767,infra_cloud,False,,A,1.1
+1086,faturamento,False,,A,1.1
+2927,pedidos_logistica,False,revisão v1.1: pede devolução (desempate: pedido explícito vence o defeito),A,1.1
+2017,infra_cloud,False,revisão v1.1: quedas de rede no roteador Cisco,A,1.1
+565,software_acessos,False,,A,1.1
+3304,comercial,False,revisão v1.1: orientação/otimização de servidores sem falha em andamento,A,1.1
+2410,faturamento,False,,A,1.1
+2032,infra_cloud,False,,A,1.1
+45,comercial,False,revisão v1.1: consultoria para administração de servidores sem falha,A,1.1
+2145,software_acessos,False,"revisão v1.1: desconexões no Zoom (app), rede da empresa ok",A,1.1
+1948,faturamento,False,,A,1.1
+3956,infra_cloud,False,,A,1.1
+3051,hardware,False,,A,1.1
+3882,infra_cloud,False,,A,1.1
+1697,software_acessos,False,,A,1.1
+3409,hardware,False,,A,1.1
+3923,comercial,False,revisão v1.1: otimização de custos da AWS sem falha,A,1.1
+2329,pedidos_logistica,False,,A,1.1
+2743,faturamento,False,,A,1.1
+3686,hardware,False,,A,1.1
+1099,infra_cloud,False,,A,1.1
+1865,hardware,False,,A,1.1
+3215,comercial,False,revisão v1.1: otimização da infraestrutura AWS sem falha,A,1.1
+1690,software_acessos,False,revisão v1.1: falha no app Zoom,A,1.1
+2784,comercial,False,,A,1.1
+341,hardware,False,,A,1.1
+1807,infra_cloud,False,,A,1.1
+138,comercial,False,revisão v1.1: otimização de instâncias AWS sem falha,A,1.1
+2912,infra_cloud,False,revisão v1.1: falha no roteador Cisco derrubando a rede,A,1.1
+1356,comercial,False,revisão v1.1: aconselhamento para otimizar custos da AWS sem falha,A,1.1
+1386,infra_cloud,False,,A,1.1
+2170,pedidos_logistica,False,,A,1.1
+3983,infra_cloud,False,,A,1.1
+2300,software_acessos,False,revisão v1.1: conectividade em chamadas do Zoom em várias redes (app),A,1.1
+1195,hardware,False,,A,1.1
+230,software_acessos,False,revisão v1.1: era fora_escopo: erro de instalação do Office 365,A,1.1
+456,hardware,False,revisão v1.1: era fora_escopo: configuração inicial do Dell XPS,A,1.1
+1260,pedidos_logistica,False,,A,1.1
+745,pedidos_logistica,False,revisão v1.1: pede o processo de troca (pedido explícito vence o defeito),A,1.1
+3360,faturamento,False,,A,1.1
+28,hardware,False,,A,1.1
+1872,hardware,False,,A,1.1
+2649,software_acessos,False,revisão v1.1: navegador Chrome travando,A,1.1
+1444,infra_cloud,False,,A,1.1
+1925,infra_cloud,False,,A,1.1
+3481,hardware,False,,A,1.1
+3263,infra_cloud,False,revisão v1.1: configuração do roteador Cisco corporativo,A,1.1
+3731,infra_cloud,False,,A,1.1
+2183,software_acessos,False,,A,1.1
+1209,infra_cloud,False,,A,1.1
+339,pedidos_logistica,False,revisão v1.1: pede troca (pedido explícito vence o defeito),A,1.1
+404,software_acessos,False,revisão v1.1: era fora_escopo: Excel lento,A,1.1
+317,infra_cloud,False,,A,1.1
+2503,faturamento,False,revisão v1.1: alteração de plano (upgrade) e opções de faturamento,A,1.1
+1982,infra_cloud,False,,A,1.1
+376,faturamento,False,,A,1.1
+333,software_acessos,False,revisão v1.1: vídeo e compartilhamento de tela no Zoom (app),A,1.1
+3589,infra_cloud,False,,A,1.1
+1126,hardware,False,,A,1.1
+507,faturamento,False,,A,1.1
+1505,hardware,False,,A,1.1
+886,software_acessos,False,,A,1.1
+1848,software_acessos,False,,A,1.1
+611,infra_cloud,False,,A,1.1
+1011,infra_cloud,False,,A,1.1
+2119,software_acessos,False,,A,1.1
+526,pedidos_logistica,False,,A,1.1
+1586,comercial,False,,A,1.1
+1133,comercial,False,revisão v1.1: estratégias de otimização de custos AWS sem falha,A,1.1
+2416,infra_cloud,False,,A,1.1
+3460,hardware,False,revisão v1.1: impressora não conecta ao Wi-Fi (problema do aparelho),A,1.1
+878,hardware,False,,A,1.1
+3170,hardware,False,,A,1.1
+2438,comercial,False,revisão v1.1: interesse em contratar consultoria em TI,A,1.1
+1047,hardware,False,,A,1.1
+1716,infra_cloud,False,,A,1.1
+3584,infra_cloud,False,revisão v1.1: roteador Cisco com falha na rede,A,1.1
+777,infra_cloud,False,,A,1.1
+528,software_acessos,False,,A,1.1
+543,infra_cloud,False,,A,1.1
+2632,pedidos_logistica,False,,A,1.1
+3607,comercial,False,revisão v1.1: mudança de estratégia de TI sem falha,A,1.1
+2452,infra_cloud,False,,A,1.1
+544,hardware,False,,A,1.1
+3469,pedidos_logistica,False,,A,1.1
+1630,infra_cloud,False,,A,1.1
+3859,faturamento,False,,A,1.1
+3393,software_acessos,False,,A,1.1
